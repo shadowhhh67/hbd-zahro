@@ -1,0 +1,1236 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Untuk Zahro ✨</title>
+
+  <!-- Google Fonts: Playfair Display, Plus Jakarta Sans, & Caveat -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    :root {
+      --bg-cream: #FFF8F0;
+      --bg-peach: #FCECE2;
+      --bg-blush: #F7E1DB;
+      --accent-rose: #C97A7E;
+      --accent-terracotta: #B86B5E;
+      --text-main: #433230;
+      --text-soft: #755E5B;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      min-height: 100dvh;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      color: var(--text-main);
+      background: linear-gradient(155deg, var(--bg-cream) 0%, var(--bg-peach) 55%, var(--bg-blush) 100%);
+      overflow-x: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .font-serif-elegant {
+      font-family: 'Playfair Display', serif;
+    }
+
+    .font-handwriting {
+      font-family: 'Caveat', cursive;
+    }
+
+    /* Background Petals & Stars Canvas */
+    #bgCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* Confetti Canvas */
+    #confettiCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 40;
+      pointer-events: none;
+    }
+
+    /* Ivory Aesthetic Card */
+    .ivory-card {
+      background: rgba(255, 253, 249, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(201, 122, 126, 0.18);
+      box-shadow: 0 20px 50px rgba(138, 86, 78, 0.1), 0 4px 16px rgba(138, 86, 78, 0.05);
+    }
+
+    /* Subtle Top Icon Buttons */
+    .icon-btn-soft {
+      background: rgba(255, 253, 249, 0.78);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid rgba(201, 122, 126, 0.22);
+      color: var(--text-soft);
+      box-shadow: 0 4px 12px rgba(138, 86, 78, 0.08);
+      transition: all 0.25s ease;
+    }
+
+    .icon-btn-soft:hover {
+      background: #FFFDF9;
+      color: var(--accent-terracotta);
+      transform: translateY(-1px);
+    }
+
+    .icon-btn-soft:active {
+      transform: scale(0.95);
+    }
+
+    /* Primary Warm Terracotta / Dusty Rose Button */
+    .btn-primary {
+      background: linear-gradient(135deg, #D28485 0%, #B86B5E 100%);
+      color: #FFFDF9;
+      font-weight: 500;
+      box-shadow: 0 8px 22px rgba(184, 107, 94, 0.28);
+      transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 26px rgba(184, 107, 94, 0.36);
+      filter: brightness(1.03);
+    }
+
+    .btn-primary:active {
+      transform: scale(0.97);
+    }
+
+    /* Secondary Outline Button */
+    .btn-secondary {
+      background: rgba(255, 253, 249, 0.85);
+      border: 1px solid rgba(201, 122, 126, 0.32);
+      color: var(--text-main);
+      font-weight: 500;
+      transition: all 0.25s ease;
+    }
+
+    .btn-secondary:hover {
+      background: #FFF8F0;
+      border-color: rgba(184, 107, 94, 0.55);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary:active {
+      transform: scale(0.97);
+    }
+
+    /* Stage Transitions */
+    .stage {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      max-width: 470px;
+      padding: 1.25rem;
+      display: none;
+      opacity: 0;
+      transform: translateY(16px) scale(0.98);
+      transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .stage.active {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .stage.visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    /* Envelope Floating & Opening Animations */
+    @keyframes floatGentle {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+    }
+
+    .animate-float {
+      animation: floatGentle 4s ease-in-out infinite;
+    }
+
+    @keyframes pulseSeal {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.08); }
+    }
+
+    .seal-pulse {
+      transform-origin: 120px 94px;
+      animation: pulseSeal 2.5s ease-in-out infinite;
+    }
+
+    #envelopeFlap {
+      transform-origin: 120px 44px;
+      transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .envelope-open #envelopeFlap {
+      transform: rotateX(165deg);
+    }
+
+    #letterPeek {
+      transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.15s;
+    }
+
+    .envelope-open #letterPeek {
+      transform: translateY(-30px);
+    }
+
+    /* Typewriter Cursor */
+    .typing-cursor::after {
+      content: '|';
+      display: inline-block;
+      margin-left: 2px;
+      color: var(--accent-rose);
+      animation: blinkCursor 0.8s step-end infinite;
+    }
+
+    @keyframes blinkCursor {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0; }
+    }
+
+    /* Candle Flame Flicker */
+    @keyframes flicker {
+      0%, 100% { transform: scale(1, 1) rotate(-2deg); opacity: 0.95; }
+      30% { transform: scale(1.06, 0.94) rotate(2deg); opacity: 1; }
+      60% { transform: scale(0.95, 1.07) rotate(-1deg); opacity: 0.92; }
+      85% { transform: scale(1.04, 0.98) rotate(2deg); opacity: 1; }
+    }
+
+    .candle-flame {
+      transform-box: fill-box;
+      transform-origin: center bottom;
+      animation: flicker 1.05s ease-in-out infinite;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    .candle-group {
+      cursor: pointer;
+    }
+
+    .candle-group.blown .candle-flame {
+      opacity: 0;
+      transform: scale(0.1);
+      animation: none;
+    }
+
+    /* Smoke Puff Animation */
+    @keyframes smokeRise {
+      0% { opacity: 0.8; transform: translateY(0) scale(0.6); }
+      60% { opacity: 0.45; transform: translateY(-18px) scale(1.25); }
+      100% { opacity: 0; transform: translateY(-34px) scale(1.7); }
+    }
+
+    .candle-smoke {
+      opacity: 0;
+      transform-box: fill-box;
+      transform-origin: center bottom;
+      pointer-events: none;
+    }
+
+    .candle-group.blown .candle-smoke {
+      animation: smokeRise 1.3s ease-out forwards;
+    }
+
+    /* Smooth Letter Reveal */
+    .letter-fade {
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity 0.85s ease, transform 0.85s ease;
+    }
+
+    .letter-fade.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Background Soft Petals & Stars Canvas -->
+  <canvas id="bgCanvas"></canvas>
+
+  <!-- Confetti Canvas -->
+  <canvas id="confettiCanvas"></canvas>
+
+  <!-- Top Controls: Edit Name (Left) & Music Toggle (Right) -->
+  <header class="fixed top-0 left-0 right-0 z-30 flex items-center justify-between px-4 py-4 sm:px-6 pointer-events-none">
+    <!-- Subtle Edit Name Button -->
+    <button id="editNameBtn" aria-label="Edit Nama" title="Ubah Nama Penerima & Pengirim"
+      class="pointer-events-auto icon-btn-soft w-10 h-10 rounded-full flex items-center justify-center">
+      <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 20h9"></path>
+        <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+      </svg>
+    </button>
+
+    <!-- Music Mute/Unmute Button -->
+    <button id="musicToggleBtn" aria-label="Toggle Musik" title="Nyala/Matikan Musik"
+      class="pointer-events-auto icon-btn-soft w-10 h-10 rounded-full flex items-center justify-center">
+      <!-- Sound On Icon -->
+      <svg id="iconSoundOn" class="w-4 h-4 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+        <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+        <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+      </svg>
+      <!-- Sound Off Icon -->
+      <svg id="iconSoundOff" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+        <line x1="23" y1="9" x2="17" y2="15"></line>
+        <line x1="17" y1="9" x2="23" y2="15"></line>
+      </svg>
+    </button>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="w-full flex flex-col items-center justify-center min-h-[100dvh] py-16 px-2">
+
+    <!-- ==================== STAGE 1: ENVELOPE ==================== -->
+    <section id="stage1" class="stage active visible text-center">
+      <div class="mb-2 flex flex-col items-center">
+        <span id="envelopeRecipientLabel" class="font-handwriting text-2xl sm:text-3xl text-[#B86B5E]">
+          Untuk Zahro 💌
+        </span>
+        <span id="envelopeSenderLabel" class="text-xs sm:text-sm text-[#8C706B] mt-0.5">
+          Dari Syahril😺🎉
+        </span>
+      </div>
+
+      <!-- Clickable Floating SVG Envelope -->
+      <div id="envelopeWrapper" class="animate-float my-4 cursor-pointer select-none" role="button" tabindex="0" aria-label="Buka Suratnya">
+        <svg class="w-64 h-48 sm:w-72 sm:h-52 drop-shadow-[0_18px_30px_rgba(166,105,96,0.18)]" viewBox="0 0 240 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="envBack" x1="20" y1="40" x2="220" y2="165" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#F6DFD5"/>
+              <stop offset="1" stop-color="#ECCAC0"/>
+            </linearGradient>
+            <linearGradient id="envFront" x1="20" y1="70" x2="220" y2="165" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#FFFDF9"/>
+              <stop offset="1" stop-color="#F9ECE4"/>
+            </linearGradient>
+            <linearGradient id="envFlap" x1="120" y1="44" x2="120" y2="112" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#FFFDF9"/>
+              <stop offset="1" stop-color="#F5DFD6"/>
+            </linearGradient>
+            <linearGradient id="sealGrad" x1="106" y1="78" x2="134" y2="108" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#D98B8B"/>
+              <stop offset="1" stop-color="#B86B5E"/>
+            </linearGradient>
+          </defs>
+
+          <!-- Envelope Base -->
+          <rect x="20" y="44" width="200" height="120" rx="14" fill="url(#envBack)" stroke="#E3BFB5" stroke-width="1.5"/>
+
+          <!-- Letter Peeking Inside -->
+          <g id="letterPeek">
+            <rect x="36" y="54" width="168" height="96" rx="8" fill="#FFFDF9" stroke="#F0DCD5" stroke-width="1"/>
+            <line x1="56" y1="76" x2="146" y2="76" stroke="#D99B9B" stroke-width="3" stroke-linecap="round"/>
+            <line x1="56" y1="90" x2="180" y2="90" stroke="#EAD4CC" stroke-width="3" stroke-linecap="round"/>
+            <line x1="56" y1="104" x2="158" y2="104" stroke="#EAD4CC" stroke-width="3" stroke-linecap="round"/>
+          </g>
+
+          <!-- Envelope Side & Bottom Folds -->
+          <path d="M20 56L120 116L220 56V150C220 157.732 213.732 164 206 164H34C26.268 164 20 157.732 20 150V56Z" fill="url(#envFront)" stroke="#E5C5BC" stroke-width="1.2"/>
+          <path d="M22 160L96 104M218 160L144 104" stroke="#E8CDC5" stroke-width="1.2"/>
+
+          <!-- Top Flap -->
+          <g id="envelopeFlap">
+            <path d="M22 52C22 47.5817 25.5817 44 30 44H210C214.418 44 218 47.5817 218 52L126.2 108.5C122.4 110.8 117.6 110.8 113.8 108.5L22 52Z" fill="url(#envFlap)" stroke="#E3BFB5" stroke-width="1.4"/>
+          </g>
+
+          <!-- Heart Wax Seal -->
+          <g class="seal-pulse">
+            <circle cx="120" cy="94" r="15" fill="url(#sealGrad)"/>
+            <path d="M120 100.5C120 100.5 113 96.2 113 91.8C113 89.7 114.6 88.2 116.5 88.2C118 88.2 119.3 89.1 120 90.3C120.7 89.1 122 88.2 123.5 88.2C125.4 88.2 127 89.7 127 91.8C127 96.2 120 100.5 120 100.5Z" fill="#FFFDF9"/>
+          </g>
+        </svg>
+      </div>
+
+      <p class="text-sm sm:text-base text-[#755E5B] mb-6 px-4">
+        Ada surat kecil yang hangat buat kamu hari ini ✨
+      </p>
+
+      <button id="openEnvelopeBtn" class="btn-primary px-8 py-3.5 rounded-full text-sm sm:text-base tracking-wide">
+        Buka Suratnya
+      </button>
+    </section>
+
+    <!-- ==================== STAGE 2: TYPEWRITER INTRO ==================== -->
+    <section id="stage2" class="stage">
+      <div class="ivory-card w-full rounded-3xl p-7 sm:p-9 text-center">
+        <!-- Cute Warm Envelope/Sparkle Doodle -->
+        <div class="flex justify-center mb-5">
+          <div class="w-16 h-16 rounded-2xl bg-[#FCECE2] border border-[#EBCBC0] flex items-center justify-center shadow-sm">
+            <span class="text-3xl">💌</span>
+          </div>
+        </div>
+
+        <!-- Typewriter Lines Container -->
+        <div id="typewriterContainer" class="min-h-[148px] flex flex-col items-center justify-center space-y-3 mb-7 text-[#433230]">
+          <p id="twLine0" class="font-serif-elegant text-xl sm:text-2xl font-medium text-[#B86B5E]"></p>
+          <p id="twLine1" class="text-sm sm:text-base leading-relaxed text-[#5D4845]"></p>
+          <p id="twLine2" class="text-sm sm:text-base leading-relaxed text-[#5D4845]"></p>
+        </div>
+
+        <button id="toCandlesBtn" class="btn-primary px-8 py-3 rounded-full text-sm sm:text-base transition-all duration-500">
+          Lanjut
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== STAGE 3: BLOW THE CANDLES ==================== -->
+    <section id="stage3" class="stage">
+      <div class="ivory-card w-full rounded-3xl p-6 sm:p-8 text-center">
+        <p id="candleInstruction" class="text-sm sm:text-base leading-relaxed text-[#5D4845] mb-4 min-h-[52px] flex items-center justify-center transition-all duration-500">
+          Make a wish dulu, terus ketuk semua lilinnya ya, Zahro! 🎂
+        </p>
+
+        <!-- Custom Cute SVG Birthday Cake with 3 Interactive Candles -->
+        <div class="flex justify-center my-2 select-none">
+          <svg id="cakeSvg" class="w-64 h-56 sm:w-72 sm:h-60" viewBox="0 0 260 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="cakeBody" x1="55" y1="120" x2="205" y2="185" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#F6D5C8"/>
+                <stop offset="1" stop-color="#E7B3AC"/>
+              </linearGradient>
+              <linearGradient id="cakeIcing" x1="55" y1="108" x2="205" y2="145" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#FFFDF9"/>
+                <stop offset="1" stop-color="#FCECE6"/>
+              </linearGradient>
+              <linearGradient id="flameGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop stop-color="#FFF6B8"/>
+                <stop offset="0.55" stop-color="#F7A95B"/>
+                <stop offset="1" stop-color="#E06D67"/>
+              </linearGradient>
+            </defs>
+
+            <!-- Plate -->
+            <ellipse cx="130" cy="188" rx="95" ry="14" fill="#ECD7CE" fill-opacity="0.65"/>
+            <ellipse cx="130" cy="185" rx="84" ry="10" fill="#FFFDF9"/>
+
+            <!-- Cake Base -->
+            <rect x="58" y="114" width="144" height="70" rx="14" fill="url(#cakeBody)"/>
+            <!-- Decorative Middle Ribbon -->
+            <rect x="58" y="152" width="144" height="10" fill="#FFFDF9" fill-opacity="0.55"/>
+
+            <!-- Drip Icing -->
+            <path d="M58 124C58 116 64 110 72 110H188C196 110 202 116 202 124V133C202 138 197 142 192 142C187 142 184 137 180 137C176 137 174 145 168 145C162 145 160 136 155 136C150 136 148 147 142 147C136 147 134 137 129 137C124 137 122 144 116 144C110 144 108 136 102 136C96 136 94 146 88 146C82 146 80 136 75 136C70 136 67 142 63 142C60 142 58 138 58 133V124Z" fill="url(#cakeIcing)" stroke="#F2D8CF" stroke-width="1"/>
+
+            <!-- Little Sprinkles -->
+            <circle cx="84" cy="122" r="2.5" fill="#C97A7E"/>
+            <circle cx="112" cy="126" r="2.5" fill="#E6A972"/>
+            <circle cx="145" cy="121" r="2.5" fill="#C97A7E"/>
+            <circle cx="176" cy="125" r="2.5" fill="#B86B5E"/>
+
+            <!-- CANDLE 1 (Left) -->
+            <g class="candle-group" data-candle="0">
+              <rect x="74" y="34" width="32" height="80" fill="transparent"/>
+              <g class="candle-smoke">
+                <circle cx="90" cy="56" r="4" fill="#B8A39E" fill-opacity="0.6"/>
+                <circle cx="94" cy="49" r="3" fill="#B8A39E" fill-opacity="0.4"/>
+              </g>
+              <line x1="90" y1="64" x2="90" y2="71" stroke="#6E5450" stroke-width="2" stroke-linecap="round"/>
+              <g class="candle-flame">
+                <ellipse cx="90" cy="54" rx="11" ry="15" fill="#F7A95B" fill-opacity="0.22"/>
+                <path d="M90 42C90 42 97 51 97 57C97 61 93.8 64 90 64C86.2 64 83 61 83 57C83 51 90 42 90 42Z" fill="url(#flameGrad)"/>
+              </g>
+              <rect x="84" y="70" width="12" height="42" rx="4" fill="#E8B298"/>
+              <path d="M84 80L96 76M84 92L96 88M84 104L96 100" stroke="#FFFDF9" stroke-width="2" stroke-opacity="0.65"/>
+            </g>
+
+            <!-- CANDLE 2 (Center) -->
+            <g class="candle-group" data-candle="1">
+              <rect x="114" y="26" width="32" height="88" fill="transparent"/>
+              <g class="candle-smoke">
+                <circle cx="130" cy="48" r="4" fill="#B8A39E" fill-opacity="0.6"/>
+                <circle cx="126" cy="41" r="3" fill="#B8A39E" fill-opacity="0.4"/>
+              </g>
+              <line x1="130" y1="56" x2="130" y2="63" stroke="#6E5450" stroke-width="2" stroke-linecap="round"/>
+              <g class="candle-flame" style="animation-delay: 0.25s;">
+                <ellipse cx="130" cy="46" rx="11" ry="15" fill="#F7A95B" fill-opacity="0.22"/>
+                <path d="M130 34C130 34 137 43 137 49C137 53 133.8 56 130 56C126.2 56 123 53 123 49C123 43 130 34 130 34Z" fill="url(#flameGrad)"/>
+              </g>
+              <rect x="124" y="62" width="12" height="50" rx="4" fill="#D28485"/>
+              <path d="M124 74L136 70M124 86L136 82M124 98L136 94" stroke="#FFFDF9" stroke-width="2" stroke-opacity="0.65"/>
+            </g>
+
+            <!-- CANDLE 3 (Right) -->
+            <g class="candle-group" data-candle="2">
+              <rect x="154" y="34" width="32" height="80" fill="transparent"/>
+              <g class="candle-smoke">
+                <circle cx="170" cy="56" r="4" fill="#B8A39E" fill-opacity="0.6"/>
+                <circle cx="174" cy="49" r="3" fill="#B8A39E" fill-opacity="0.4"/>
+              </g>
+              <line x1="170" y1="64" x2="170" y2="71" stroke="#6E5450" stroke-width="2" stroke-linecap="round"/>
+              <g class="candle-flame" style="animation-delay: 0.5s;">
+                <ellipse cx="170" cy="54" rx="11" ry="15" fill="#F7A95B" fill-opacity="0.22"/>
+                <path d="M170 42C170 42 177 51 177 57C177 61 173.8 64 170 64C166.2 64 163 61 163 57C163 51 170 42 170 42Z" fill="url(#flameGrad)"/>
+              </g>
+              <rect x="164" y="70" width="12" height="42" rx="4" fill="#D4A5A5"/>
+              <path d="M164 80L176 76M164 92L176 88M164 104L176 100" stroke="#FFFDF9" stroke-width="2" stroke-opacity="0.65"/>
+            </g>
+          </svg>
+        </div>
+
+        <!-- Status / Next Button -->
+        <div class="min-h-[52px] flex items-center justify-center mt-2">
+          <span id="candleStatus" class="font-handwriting text-xl text-[#9C7D78]">
+            Ketuk tiap lilinnya ya (0/3 padam)
+          </span>
+          <button id="openLetterBtn" class="hidden btn-primary px-8 py-3 rounded-full text-sm sm:text-base">
+            Baca Suratnya
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== STAGE 4: MAIN LETTER ==================== -->
+    <section id="stage4" class="stage">
+      <article class="ivory-card w-full rounded-3xl p-7 sm:p-9 text-left relative overflow-hidden">
+        <!-- Soft decorative corner accent -->
+        <div class="absolute -top-10 -right-10 w-28 h-28 rounded-full bg-[#F6DCD4]/60 blur-xl pointer-events-none"></div>
+
+        <div class="letter-fade" id="letterHeader">
+          <p class="font-handwriting text-xl text-[#C97A7E] mb-1">
+            Catatan kecil untuk hari spesialmu
+          </p>
+          <h1 id="letterTitle" class="font-serif-elegant text-2xl sm:text-[26px] font-semibold text-[#433230] mb-5 leading-snug">
+            Selamat Ulang Tahun, Zahro! ✨
+          </h1>
+        </div>
+
+        <div class="space-y-4 text-[14.5px] sm:text-[15.5px] leading-[1.8] text-[#56423F]">
+          <p class="letter-fade" id="letterP1"></p>
+          <p class="letter-fade" id="letterP2"></p>
+        </div>
+
+        <div class="letter-fade mt-6 pt-4 border-t border-[#EEDBD4] text-right" id="letterClosing">
+          <p class="text-xs sm:text-sm text-[#8C706B] mb-0.5">Salam hangat,</p>
+          <p id="senderSignature" class="font-handwriting text-2xl sm:text-3xl text-[#A8665B]">
+            Syahril😺🎉
+          </p>
+        </div>
+      </article>
+
+      <!-- Action Buttons -->
+      <div class="flex flex-wrap items-center justify-center gap-3 mt-5 w-full">
+        <button id="confettiBtn" class="btn-primary px-6 py-3 rounded-full text-sm">
+          Tabur Konfeti Lagi 🎉
+        </button>
+        <button id="replayBtn" class="btn-secondary px-5 py-3 rounded-full text-sm">
+          Ulang dari Awal ↺
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== MODAL: EDIT NAMA ==================== -->
+  <div id="editModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-[#433230]/40 backdrop-blur-sm">
+    <div class="ivory-card w-full max-w-sm rounded-3xl p-6 text-left">
+      <div class="flex items-center justify-between mb-3">
+        <h2 class="font-serif-elegant text-lg font-semibold text-[#433230]">Edit Nama</h2>
+        <button id="closeModalBtn" class="text-[#8A716E] hover:text-[#433230] p-1" aria-label="Tutup">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <p class="text-xs text-[#755E5B] mb-4 leading-relaxed">
+        Sesuaikan nama penerima atau tambahkan nama pengirim jika ingin suratnya terasa makin personal.
+      </p>
+
+      <div class="space-y-3.5">
+        <div>
+          <label for="inputRecipient" class="block text-xs font-medium text-[#5D4845] mb-1">Nama Penerima</label>
+          <input id="inputRecipient" type="text" maxlength="30" placeholder="Zahro"
+            class="w-full px-3.5 py-2.5 rounded-xl bg-[#FFF8F0] border border-[#E5C8BF] text-sm text-[#433230] placeholder-[#B59B96] focus:outline-none focus:border-[#C97A7E]" />
+        </div>
+        <div>
+          <label for="inputSender" class="block text-xs font-medium text-[#5D4845] mb-1">Nama Pengirim (Opsional)</label>
+          <input id="inputSender" type="text" maxlength="40" placeholder="Contoh: Raka, sahabatmu..."
+            class="w-full px-3.5 py-2.5 rounded-xl bg-[#FFF8F0] border border-[#E5C8BF] text-sm text-[#433230] placeholder-[#B59B96] focus:outline-none focus:border-[#C97A7E]" />
+        </div>
+      </div>
+
+      <div class="flex justify-end gap-2 mt-6">
+        <button id="resetNameBtn" class="btn-secondary px-4 py-2 rounded-xl text-xs">Reset</button>
+        <button id="saveNameBtn" class="btn-primary px-5 py-2 rounded-xl text-xs">Simpan</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * =========================================================================
+     * 1. STATE & PERSONALIZATION (DEFAULT: ZAHRO)
+     * =========================================================================
+     */
+    const state = {
+      recipient: 'Zahro',
+      sender: 'Syahril😺🎉',
+      currentStage: 1,
+      isTyping: false,
+      blownCandles: [false, false, false],
+      allCandlesBlown: false,
+      musicPlaying: false,
+      musicMuted: false
+    };
+
+    function getRecipientName() {
+      return state.recipient.trim() || 'Zahro';
+    }
+
+    function getSenderName() {
+      return state.sender.trim() || 'Syahril😺🎉';
+    }
+
+    function updatePersonalizedTexts() {
+      const name = getRecipientName();
+      const sender = getSenderName();
+
+      // Stage 1
+      document.title = `Untuk ${name} ✨`;
+      document.getElementById('envelopeRecipientLabel').textContent = `Untuk ${name} 💌`;
+      document.getElementById('envelopeSenderLabel').textContent = `Dari ${sender}`;
+
+      // Stage 3
+      const candleInstruction = document.getElementById('candleInstruction');
+      if (!state.allCandlesBlown) {
+        candleInstruction.textContent = `Make a wish dulu, terus ketuk semua lilinnya ya, ${name}! 🎂`;
+      } else {
+        candleInstruction.textContent = `Yeay! Semoga semua harapan baikmu pelan-pelan ketemu jalannya ya, ${name} ✨`;
+      }
+
+      // Stage 4
+      document.getElementById('letterTitle').textContent = `Selamat Ulang Tahun, ${name}! ✨`;
+      document.getElementById('letterP1').textContent =
+        `Selamat ulang tahun ya, ${name}! Semoga tahun ini jadi musim yang ramah buat kamu—bukan cuma pas semuanya jalan sesuai rencana, tapi juga di hari-hari saat kamu butuh istirahat sebentar, ganti arah, atau mulai ulang pelan-pelan.`;
+      document.getElementById('letterP2').textContent =
+        `Semoga kamu selalu dikasih kesehatan yang baik, obrolan-obrolan yang bikin hangat, dan keberanian buat melepas hal-hal yang udah nggak lagi pas. Nikmati hari ini tanpa banyak beban, ya. Rayakan dirimu hari ini, karena kamu pantas banget buat itu.`;
+
+      document.getElementById('senderSignature').textContent = sender;
+    }
+
+    function updatePersonalizedTexts() {
+      const name = getRecipientName();
+
+      // Stage 1
+      document.title = `Untuk ${name} ✨`;
+      document.getElementById('envelopeRecipientLabel').textContent = `Untuk: ${name} 💌`;
+
+      // Stage 3
+      const candleInstruction = document.getElementById('candleInstruction');
+      if (!state.allCandlesBlown) {
+        candleInstruction.textContent = `Make a wish dulu, terus ketuk semua lilinnya ya, ${name}! 🎂`;
+      } else {
+        candleInstruction.textContent = `Yeay! Semoga semua harapan baikmu pelan-pelan ketemu jalannya ya, ${name} ✨`;
+      }
+
+      // Stage 4
+      document.getElementById('letterTitle').textContent = `Selamat Ulang Tahun, ${name}! ✨`;
+      document.getElementById('letterP1').textContent =
+        `Selamat ulang tahun ya, ${name}! Semoga tahun ini jadi musim yang ramah banget buat kamu—bukan cuma pas semuanya jalan sesuai rencana, tapi juga di hari-hari saat kamu harus ganti arah, istirahat sebentar, atau mulai ulang dari awal.`;
+      document.getElementById('letterP2').textContent =
+        `Semoga kamu selalu dikasih kesehatan, obrolan-obrolan jujur yang bikin lega, dan keberanian buat ngelepas hal-hal yang memang udah nggak pas lagi. Nikmati hari ini tanpa banyak beban, ya. Rayakan dirimu hari ini, ${name}, karena kamu pantas banget buat itu.`;
+
+      const senderEl = document.getElementById('senderSignature');
+      if (state.sender.trim()) {
+        senderEl.textContent = `— Dari ${state.sender.trim()}`;
+      } else {
+        senderEl.textContent = '— Dari seseorang yang ikut senang merayakan harimu';
+      }
+    }
+
+    /**
+     * =========================================================================
+     * 2. WEB AUDIO API: SLOW, WARM "HAPPY BIRTHDAY" MUSIC BOX + BLOW SFX
+     * =========================================================================
+     */
+    let audioCtx = null;
+    let musicTimeout = null;
+    let melodyIndex = 0;
+
+    // Gentle "Happy Birthday" in C Major (freq in Hz, duration in ms)
+    const happyBirthdayMelody = [
+      { f: 392.00, d: 420 }, // G4
+      { f: 392.00, d: 300 }, // G4
+      { f: 440.00, d: 680 }, // A4
+      { f: 392.00, d: 680 }, // G4
+      { f: 523.25, d: 680 }, // C5
+      { f: 493.88, d: 1200 }, // B4
+
+      { f: 392.00, d: 420 }, // G4
+      { f: 392.00, d: 300 }, // G4
+      { f: 440.00, d: 680 }, // A4
+      { f: 392.00, d: 680 }, // G4
+      { f: 587.33, d: 680 }, // D5
+      { f: 523.25, d: 1200 }, // C5
+
+      { f: 392.00, d: 420 }, // G4
+      { f: 392.00, d: 300 }, // G4
+      { f: 783.99, d: 680 }, // G5
+      { f: 659.25, d: 680 }, // E5
+      { f: 523.25, d: 680 }, // C5
+      { f: 493.88, d: 680 }, // B4
+      { f: 440.00, d: 1100 }, // A4
+
+      { f: 698.46, d: 420 }, // F5
+      { f: 698.46, d: 300 }, // F5
+      { f: 659.25, d: 680 }, // E5
+      { f: 523.25, d: 680 }, // C5
+      { f: 587.33, d: 680 }, // D5
+      { f: 523.25, d: 1500 }  // C5
+    ];
+
+    function initAudio() {
+      if (!audioCtx) {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        audioCtx = new AudioContextClass();
+      }
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+    }
+
+    function playMusicBoxNote(freq, volume = 0.055, durationSec = 1.6) {
+      if (!audioCtx || state.musicMuted || freq <= 0) return;
+      try {
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const overtone = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        const overtoneGain = audioCtx.createGain();
+
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, now);
+
+        overtone.type = 'triangle';
+        overtone.frequency.setValueAtTime(freq * 2, now);
+
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.exponentialRampToValueAtTime(volume, now + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + durationSec);
+
+        overtoneGain.gain.setValueAtTime(0.0001, now);
+        overtoneGain.gain.exponentialRampToValueAtTime(volume * 0.18, now + 0.015);
+        overtoneGain.gain.exponentialRampToValueAtTime(0.0001, now + durationSec * 0.4);
+
+        osc.connect(gain);
+        overtone.connect(overtoneGain);
+        gain.connect(audioCtx.destination);
+        overtoneGain.connect(audioCtx.destination);
+
+        osc.start(now);
+        overtone.start(now);
+        osc.stop(now + durationSec + 0.05);
+        overtone.stop(now + durationSec * 0.45);
+      } catch (e) {
+        // Ignore audio errors
+      }
+    }
+
+    function scheduleNextNote() {
+      if (!state.musicPlaying) return;
+      const note = happyBirthdayMelody[melodyIndex % happyBirthdayMelody.length];
+      if (!state.musicMuted) {
+        playMusicBoxNote(note.f, 0.055, 1.5);
+      }
+      melodyIndex++;
+      musicTimeout = setTimeout(scheduleNextNote, note.d);
+    }
+
+    function startMusic() {
+      initAudio();
+      if (state.musicPlaying) return;
+      state.musicPlaying = true;
+      updateMusicIcon();
+      scheduleNextNote();
+    }
+
+    function toggleMusic() {
+      initAudio();
+      if (!state.musicPlaying) {
+        state.musicMuted = false;
+        startMusic();
+      } else {
+        state.musicMuted = !state.musicMuted;
+      }
+      updateMusicIcon();
+    }
+
+    function updateMusicIcon() {
+      const onIcon = document.getElementById('iconSoundOn');
+      const offIcon = document.getElementById('iconSoundOff');
+      if (state.musicPlaying && !state.musicMuted) {
+        onIcon.classList.remove('hidden');
+        offIcon.classList.add('hidden');
+      } else {
+        onIcon.classList.add('hidden');
+        offIcon.classList.remove('hidden');
+      }
+    }
+
+    // Soft wind/puff sound when blowing a candle
+    function playBlowPuff() {
+      if (state.musicMuted) return;
+      initAudio();
+      try {
+        const bufferSize = audioCtx.sampleRate * 0.25;
+        const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+        const data = buffer.getChannelData(0);
+        for (let i = 0; i < bufferSize; i++) {
+          data[i] = (Math.random() * 2 - 1) * (1 - i / bufferSize);
+        }
+
+        const noise = audioCtx.createBufferSource();
+        noise.buffer = buffer;
+
+        const filter = audioCtx.createBiquadFilter();
+        filter.type = 'lowpass';
+        filter.frequency.setValueAtTime(900, audioCtx.currentTime);
+        filter.frequency.exponentialRampToValueAtTime(220, audioCtx.currentTime + 0.25);
+
+        const gain = audioCtx.createGain();
+        gain.gain.setValueAtTime(0.12, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.25);
+
+        noise.connect(filter);
+        filter.connect(gain);
+        gain.connect(audioCtx.destination);
+        noise.start();
+      } catch (e) {
+        // Fallback soft chime
+        playMusicBoxNote(659.25, 0.04, 0.5);
+      }
+    }
+
+    function playCelebrationChime() {
+      if (state.musicMuted) return;
+      initAudio();
+      [523.25, 659.25, 783.99, 1046.5].forEach((freq, i) => {
+        setTimeout(() => playMusicBoxNote(freq, 0.05, 1.0), i * 80);
+      });
+    }
+
+    /**
+     * =========================================================================
+     * 3. BACKGROUND CANVAS (SOFT FLOATING PETALS & SPARKLES)
+     * =========================================================================
+     */
+    const bgCanvas = document.getElementById('bgCanvas');
+    const bgCtx = bgCanvas.getContext('2d');
+    const confettiCanvas = document.getElementById('confettiCanvas');
+    const confettiCtx = confettiCanvas.getContext('2d');
+
+    let petals = [];
+    let sparkles = [];
+    let confettiParticles = [];
+
+    function resizeCanvases() {
+      bgCanvas.width = window.innerWidth;
+      bgCanvas.height = window.innerHeight;
+      confettiCanvas.width = window.innerWidth;
+      confettiCanvas.height = window.innerHeight;
+      initBackgroundParticles();
+    }
+
+    function initBackgroundParticles() {
+      const petalColors = [
+        'rgba(229, 169, 165, 0.32)',
+        'rgba(242, 200, 180, 0.35)',
+        'rgba(201, 122, 126, 0.22)'
+      ];
+      petals = Array.from({ length: 18 }, () => ({
+        x: Math.random() * bgCanvas.width,
+        y: Math.random() * bgCanvas.height,
+        rx: Math.random() * 6 + 4,
+        ry: Math.random() * 3.5 + 2.5,
+        vx: (Math.random() - 0.5) * 0.35,
+        vy: Math.random() * 0.35 + 0.15,
+        angle: Math.random() * Math.PI * 2,
+        rotSpeed: (Math.random() - 0.5) * 0.015,
+        color: petalColors[Math.floor(Math.random() * petalColors.length)]
+      }));
+
+      sparkles = Array.from({ length: 24 }, () => ({
+        x: Math.random() * bgCanvas.width,
+        y: Math.random() * bgCanvas.height,
+        r: Math.random() * 2 + 1,
+        alpha: Math.random() * 0.5 + 0.1,
+        speed: Math.random() * 0.008 + 0.003,
+        dir: Math.random() > 0.5 ? 1 : -1
+      }));
+    }
+
+    function drawBackground() {
+      bgCtx.clearRect(0, 0, bgCanvas.width, bgCanvas.height);
+
+      // Soft Floating Petals
+      for (const p of petals) {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.angle += p.rotSpeed;
+
+        if (p.y > bgCanvas.height + 20) {
+          p.y = -20;
+          p.x = Math.random() * bgCanvas.width;
+        }
+        if (p.x < -20) p.x = bgCanvas.width + 20;
+        if (p.x > bgCanvas.width + 20) p.x = -20;
+
+        bgCtx.save();
+        bgCtx.translate(p.x, p.y);
+        bgCtx.rotate(p.angle);
+        bgCtx.fillStyle = p.color;
+        bgCtx.beginPath();
+        bgCtx.ellipse(0, 0, p.rx, p.ry, 0, 0, Math.PI * 2);
+        bgCtx.fill();
+        bgCtx.restore();
+      }
+
+      // Soft Twinkling Warm Stars
+      for (const s of sparkles) {
+        s.alpha += s.speed * s.dir;
+        if (s.alpha >= 0.65) { s.alpha = 0.65; s.dir = -1; }
+        if (s.alpha <= 0.1) { s.alpha = 0.1; s.dir = 1; }
+
+        bgCtx.fillStyle = `rgba(210, 145, 130, ${s.alpha})`;
+        bgCtx.beginPath();
+        bgCtx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+        bgCtx.fill();
+      }
+    }
+
+    /**
+     * =========================================================================
+     * 4. CONFETTI SYSTEM
+     * =========================================================================
+     */
+    function spawnConfetti(count = 70, originY = 0.45) {
+      const colors = ['#D28485', '#E8B298', '#F2C6A0', '#B86B5E', '#E3A7B3', '#FFFDF9'];
+      for (let i = 0; i < count; i++) {
+        const angle = Math.random() * Math.PI * 2;
+        const velocity = Math.random() * 6.5 + 2.5;
+        confettiParticles.push({
+          x: confettiCanvas.width * (0.25 + Math.random() * 0.5),
+          y: confettiCanvas.height * originY,
+          vx: Math.cos(angle) * velocity,
+          vy: Math.sin(angle) * velocity - 3.8,
+          size: Math.random() * 6.5 + 3.5,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          rotation: Math.random() * 360,
+          rotSpeed: (Math.random() - 0.5) * 9,
+          alpha: 1,
+          shape: Math.random() > 0.4 ? 'rect' : 'circle'
+        });
+      }
+    }
+
+    function drawConfetti() {
+      confettiCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+      for (let i = confettiParticles.length - 1; i >= 0; i--) {
+        const p = confettiParticles[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.11;
+        p.vx *= 0.99;
+        p.rotation += p.rotSpeed;
+        p.alpha -= 0.0075;
+
+        if (p.alpha <= 0 || p.y > confettiCanvas.height + 20) {
+          confettiParticles.splice(i, 1);
+          continue;
+        }
+
+        confettiCtx.save();
+        confettiCtx.globalAlpha = p.alpha;
+        confettiCtx.translate(p.x, p.y);
+        confettiCtx.rotate((p.rotation * Math.PI) / 180);
+        confettiCtx.fillStyle = p.color;
+
+        if (p.shape === 'circle') {
+          confettiCtx.beginPath();
+          confettiCtx.arc(0, 0, p.size * 0.5, 0, Math.PI * 2);
+          confettiCtx.fill();
+        } else {
+          confettiCtx.fillRect(-p.size / 2, -p.size / 4, p.size, p.size * 0.55);
+        }
+        confettiCtx.restore();
+      }
+    }
+
+    function animateLoop() {
+      drawBackground();
+      drawConfetti();
+      requestAnimationFrame(animateLoop);
+    }
+
+    /**
+     * =========================================================================
+     * 5. STAGE NAVIGATION & INTERACTIVE FLOW
+     * =========================================================================
+     */
+    function goToStage(nextStageNum) {
+      const currentEl = document.getElementById(`stage${state.currentStage}`);
+      const nextEl = document.getElementById(`stage${nextStageNum}`);
+
+      currentEl.classList.remove('visible');
+      setTimeout(() => {
+        currentEl.classList.remove('active');
+        state.currentStage = nextStageNum;
+        nextEl.classList.add('active');
+
+        void nextEl.offsetWidth;
+        nextEl.classList.add('visible');
+
+        if (nextStageNum === 2) {
+          runMultiLineTypewriter();
+        } else if (nextStageNum === 4) {
+          revealLetterSmoothly();
+        }
+      }, 400);
+    }
+
+    // --- Stage 1: Envelope ---
+    function handleOpenEnvelope() {
+      const wrapper = document.getElementById('envelopeWrapper');
+      if (wrapper.classList.contains('envelope-open')) return;
+
+      wrapper.classList.add('envelope-open');
+      startMusic();
+      spawnConfetti(35, 0.45);
+
+      setTimeout(() => {
+        goToStage(2);
+      }, 850);
+    }
+
+    // --- Stage 2: Multi-line Typewriter ---
+    let twTimer = null;
+
+    function runMultiLineTypewriter() {
+      clearTimeout(twTimer);
+      state.isTyping = true;
+
+      const name = getRecipientName();
+      const lines = [
+        `Hai ${name}... 👋`,
+        'Hari ini bukan hari biasa, kan?',
+        'Ada sesuatu kecil yang pengen aku sampaikan ke kamu. Sebelum buka suratnya, tiup lilin dulu yuk ✨'
+      ];
+
+      const els = [
+        document.getElementById('twLine0'),
+        document.getElementById('twLine1'),
+        document.getElementById('twLine2')
+      ];
+
+      els.forEach((el) => {
+        el.textContent = '';
+        el.classList.remove('typing-cursor');
+      });
+
+      let lineIdx = 0;
+      let charIdx = 0;
+
+      function typeStep() {
+        if (lineIdx >= lines.length) {
+          state.isTyping = false;
+          return;
+        }
+
+        const currentEl = els[lineIdx];
+        currentEl.classList.add('typing-cursor');
+        currentEl.textContent += lines[lineIdx].charAt(charIdx);
+        charIdx++;
+
+        if (charIdx < lines[lineIdx].length) {
+          twTimer = setTimeout(typeStep, 34);
+        } else {
+          currentEl.classList.remove('typing-cursor');
+          lineIdx++;
+          charIdx = 0;
+          twTimer = setTimeout(typeStep, 360);
+        }
+      }
+
+      typeStep();
+    }
+
+    // --- Stage 3: Blow Candles ---
+    function handleCandleClick(e) {
+      const group = e.currentTarget;
+      const idx = parseInt(group.getAttribute('data-candle'), 10);
+      if (state.blownCandles[idx]) return;
+
+      state.blownCandles[idx] = true;
+      group.classList.add('blown');
+      playBlowPuff();
+
+      const blownCount = state.blownCandles.filter(Boolean).length;
+      const statusEl = document.getElementById('candleStatus');
+      const instructionEl = document.getElementById('candleInstruction');
+      const openLetterBtn = document.getElementById('openLetterBtn');
+
+      if (blownCount < 3) {
+        statusEl.textContent = `Ketuk tiap lilinnya ya (${blownCount}/3 padam)`;
+      } else if (!state.allCandlesBlown) {
+        state.allCandlesBlown = true;
+        spawnConfetti(90, 0.42);
+        playCelebrationChime();
+
+        instructionEl.textContent = `Yeay! Semoga semua harapan baikmu pelan-pelan ketemu jalannya ya, ${getRecipientName()} ✨`;
+        statusEl.classList.add('hidden');
+        openLetterBtn.classList.remove('hidden');
+      }
+    }
+
+    // --- Stage 4: Main Letter ---
+    function revealLetterSmoothly() {
+      const ids = ['letterHeader', 'letterP1', 'letterP2', 'letterClosing'];
+      ids.forEach((id) => document.getElementById(id).classList.remove('show'));
+
+      ids.forEach((id, i) => {
+        setTimeout(() => {
+          document.getElementById(id).classList.add('show');
+        }, 160 + i * 280);
+      });
+    }
+
+    function handleReplay() {
+      clearTimeout(twTimer);
+      document.getElementById('envelopeWrapper').classList.remove('envelope-open');
+
+      // Reset candles
+      state.blownCandles = [false, false, false];
+      state.allCandlesBlown = false;
+      document.querySelectorAll('.candle-group').forEach((g) => g.classList.remove('blown'));
+
+      const statusEl = document.getElementById('candleStatus');
+      statusEl.textContent = 'Ketuk tiap lilinnya ya (0/3 padam)';
+      statusEl.classList.remove('hidden');
+      document.getElementById('openLetterBtn').classList.add('hidden');
+
+      updatePersonalizedTexts();
+      goToStage(1);
+    }
+
+    /**
+     * =========================================================================
+     * 6. MODAL EDIT NAMA
+     * =========================================================================
+     */
+    const editModal = document.getElementById('editModal');
+    const inputRecipient = document.getElementById('inputRecipient');
+    const inputSender = document.getElementById('inputSender');
+
+    function openEditModal() {
+      inputRecipient.value = state.recipient;
+      inputSender.value = state.sender;
+      editModal.classList.remove('hidden');
+      editModal.classList.add('flex');
+    }
+
+    function closeEditModal() {
+      editModal.classList.add('hidden');
+      editModal.classList.remove('flex');
+    }
+
+    /**
+     * =========================================================================
+     * 7. INITIALIZATION
+     * =========================================================================
+     */
+    window.onload = function () {
+      resizeCanvases();
+      window.addEventListener('resize', resizeCanvases);
+      animateLoop();
+      updatePersonalizedTexts();
+
+      // Stage 1
+      document.getElementById('openEnvelopeBtn').addEventListener('click', handleOpenEnvelope);
+      document.getElementById('envelopeWrapper').addEventListener('click', handleOpenEnvelope);
+
+      // Stage 2 (dapat diklik kapan saja, bahkan sebelum efek mengetik selesai)
+      document.getElementById('toCandlesBtn').addEventListener('click', () => {
+        clearTimeout(twTimer);
+        goToStage(3);
+      });
+
+      // Stage 3
+      document.querySelectorAll('.candle-group').forEach((candle) => {
+        candle.addEventListener('click', handleCandleClick);
+      });
+      document.getElementById('openLetterBtn').addEventListener('click', () => goToStage(4));
+
+      // Stage 4
+      document.getElementById('confettiBtn').addEventListener('click', () => {
+        spawnConfetti(70, 0.55);
+        playCelebrationChime();
+      });
+      document.getElementById('replayBtn').addEventListener('click', handleReplay);
+
+      // Audio Toggle
+      document.getElementById('musicToggleBtn').addEventListener('click', toggleMusic);
+
+      // Edit Name Modal
+      document.getElementById('editNameBtn').addEventListener('click', openEditModal);
+      document.getElementById('closeModalBtn').addEventListener('click', closeEditModal);
+      editModal.addEventListener('click', (e) => {
+        if (e.target === editModal) closeEditModal();
+      });
+
+      document.getElementById('saveNameBtn').addEventListener('click', () => {
+        state.recipient = inputRecipient.value.trim() || 'Zahro';
+        state.sender = inputSender.value.trim() || 'Syahril😺🎉';
+        updatePersonalizedTexts();
+        if (state.currentStage === 2) {
+          runMultiLineTypewriter();
+        }
+        closeEditModal();
+      });
+
+      document.getElementById('resetNameBtn').addEventListener('click', () => {
+        state.recipient = 'Zahro';
+        state.sender = 'Syahril😺🎉';
+        inputRecipient.value = 'Zahro';
+        inputSender.value = 'Syahril😺🎉';
+        updatePersonalizedTexts();
+        if (state.currentStage === 2) {
+          runMultiLineTypewriter();
+        }
+        closeEditModal();
+      });
+    };
+  </script>
+</body>
+</html>
